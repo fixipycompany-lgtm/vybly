@@ -15,7 +15,7 @@ function App() {
     setLoading(true);
     setCode('// Generating your vibe... 🎵');
     try {
-      const res = await axios.post(`${BACKEND_URL}/chat`, { 
+      const res = await axios.post(`${BACKEND_URL}/api/chat`, { 
         prompt: prompt,
         session_id: 'user-' + Date.now() 
       });
