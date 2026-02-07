@@ -51,7 +51,10 @@ async def chat_endpoint(request: ChatRequest):
         user_message = UserMessage(text=request.prompt)
         response = await chat.send_message(user_message)
         
-        return {"code": response.text}
+        # Handle response format (some versions return string, others object)
+        final_text = response.text if hasattr(response, "text") else str(response)
+        
+        return {"code": final_text}
 
     except Exception as e:
         print(f"Error in chat generation: {e}")
