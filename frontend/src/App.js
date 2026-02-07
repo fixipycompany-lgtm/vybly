@@ -3,7 +3,7 @@ import axios from 'axios';
 import { Sparkles, Code, Send, Play } from 'lucide-react';
 
 // Use environment variable for backend URL
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001/api';
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
 function App() {
   const [prompt, setPrompt] = useState('');
