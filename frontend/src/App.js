@@ -66,6 +66,15 @@ function App() {
                     {loading ? <Sparkles className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                     {loading ? 'Vibing...' : 'Generate Code'}
                 </button>
+                <button 
+                    onClick={() => {
+                        setPrompt("Make a retro neon clock");
+                        setCode("// 🕰️ Retro Neon Clock Vibe\n\nfunction RetroClock() {\n  const [time, setTime] = useState(new Date());\n\n  useEffect(() => {\n    const timer = setInterval(() => setTime(new Date()), 1000);\n    return () => clearInterval(timer);\n  }, []);\n\n  return (\n    <div className='text-6xl font-mono text-neon-pink drop-shadow-lg'>\n      {time.toLocaleTimeString()}\n    </div>\n  );\n}");
+                    }}
+                    className="w-full py-2 bg-slate-700 rounded-lg text-xs hover:bg-slate-600 transition-all text-slate-300"
+                >
+                    Try Demo (No API)
+                </button>
             </div>
           </div>
         </div>
