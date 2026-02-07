@@ -13,20 +13,17 @@ function App() {
   const handleGenerate = async () => {
     if (!prompt) return;
     setLoading(true);
+    setCode('// Generating your vibe... 🎵');
     try {
-        // Placeholder for API call
-      // const res = await axios.post(`${BACKEND_URL}/chat`, { prompt });
-      // setCode(res.data.code);
-      
-      // Mock response for now until backend is fully integrated
-      setTimeout(() => {
-          setCode(`// Vibe check passed for: ${prompt}\n\nfunction vibe() {\n  console.log("Creating magic...");\n  return "✨";\n}`);
-          setLoading(false);
-      }, 1000);
-
+      const res = await axios.post(`${BACKEND_URL}/chat`, { 
+        prompt: prompt,
+        session_id: 'user-' + Date.now() 
+      });
+      setCode(res.data.code);
     } catch (error) {
       console.error("Error generating code:", error);
-      setCode("// Error generating vibe. Please try again.");
+      setCode("// Error generating vibe. Please try again. \n// " + (error.response?.data?.detail || error.message));
+    } finally {
       setLoading(false);
     }
   };
